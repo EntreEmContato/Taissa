@@ -1,0 +1,1173 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="Taissa Sousa — Massoterapeuta. Conheça o catálogo e entre em contato.">
+  <title>Taissa Sousa | Massoterapeuta</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --white: #fffefa;
+      --cream: #f8f3ed;
+      --beige: #d9c0aa;
+      --brown: #75472f;
+      --brown-dark: #3f261b;
+      --brown-light: #81563d;
+      --text: #4b3022;
+      --muted: #80624e;
+      --gold: #d9b77c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(ellipse at 18% 8%, rgba(255,255,255,.98) 0%, rgba(255,255,255,.48) 34%, transparent 58%),
+        linear-gradient(145deg, #fffefa 0%, #f7eee5 32%, #c69e7f 62%, #754a32 82%, #3f261b 100%);
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(75px);
+      opacity: .16;
+    }
+
+    body::before {
+      top: 12%;
+      left: -230px;
+      background: #fff0d8;
+      animation: ambientLight 16s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      right: -230px;
+      bottom: 8%;
+      background: #e7b982;
+      animation: ambientLight 20s ease-in-out infinite alternate-reverse;
+    }
+
+    /* REFLEXOS DOURADOS */
+
+    .luxury-glint {
+      position: fixed;
+      z-index: 0;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: #fff3ce;
+      box-shadow:
+        0 0 5px 2px rgba(255, 231, 174, .75),
+        0 0 15px 5px rgba(231, 184, 111, .35);
+      animation: glintPulse 3.5s ease-in-out infinite;
+    }
+
+    .glint-one { top: 34%; left: 8%; animation-delay: .4s; }
+    .glint-two { top: 62%; right: 9%; animation-delay: 1.6s; }
+    .glint-three { top: 82%; left: 18%; animation-delay: 2.3s; }
+    .glint-four { top: 18%; right: 15%; animation-delay: 1s; }
+
+    @keyframes glintPulse {
+      0%, 100% { opacity: .12; transform: scale(.5); }
+      50% { opacity: .95; transform: scale(1.8); }
+    }
+
+    /* VAGALUMES */
+
+    .firefly-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .firefly {
+      position: absolute;
+      bottom: -25px;
+      left: var(--left);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: #fff2b6;
+      box-shadow:
+        0 0 5px 2px rgba(255, 231, 154, .8),
+        0 0 13px 5px rgba(238, 198, 107, .42),
+        0 0 25px 8px rgba(222, 180, 105, .17);
+      opacity: 0;
+      animation: fireflyRise var(--duration) linear infinite;
+      animation-delay: var(--delay);
+      will-change: transform, opacity;
+    }
+
+    @keyframes fireflyRise {
+      0% {
+        transform: translate3d(0, 0, 0) scale(.55);
+        opacity: 0;
+      }
+      8% { opacity: .75; }
+      22% {
+        transform: translate3d(var(--drift1), -22vh, 0) scale(1);
+        opacity: .9;
+      }
+      45% {
+        transform: translate3d(var(--drift2), -45vh, 0) scale(.8);
+        opacity: .55;
+      }
+      68% {
+        transform: translate3d(var(--drift3), -68vh, 0) scale(1.1);
+        opacity: .85;
+      }
+      88% { opacity: .65; }
+      100% {
+        transform: translate3d(var(--drift4), -115vh, 0) scale(.5);
+        opacity: 0;
+      }
+    }
+
+    .page {
+      width: min(100% - 36px, 470px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px 0 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* PERFIL */
+
+    .profile {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      animation: profileEntrance 1.2s ease both;
+    }
+
+    .photo-area {
+      width: 350px;
+      height: 330px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin-bottom: 2px;
+      isolation: isolate;
+    }
+
+    .photo-glow {
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(190, 157, 124, .35),
+        rgba(190, 157, 124, .11) 48%,
+        transparent 75%
+      );
+      filter: blur(18px);
+      animation: glowPulse 6s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    /* CORRENTES DE LUZ DOURADA */
+
+    .energy-ribbons {
+      position: absolute;
+      inset: -65px -110px;
+
+      /* Correntes atrás da foto */
+      z-index: 2;
+
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .energy-ribbons svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .energy-ribbons path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ÓRBITAS EXTERNAS */
+
+    .orbit-gold {
+      stroke: #e8b75e;
+      stroke-width: 4;
+      stroke-dasharray: 300 1450;
+      animation: orbitFlow 9s linear infinite;
+      filter: drop-shadow(0 0 3px rgba(255, 190, 83, .9));
+    }
+
+    .orbit-white {
+      stroke: rgba(255, 246, 218, .98);
+      stroke-width: 2;
+      stroke-dasharray: 150 1450;
+      animation: orbitFlowReverse 12s linear infinite;
+      filter: drop-shadow(0 0 4px rgba(255, 224, 159, .9));
+    }
+
+    .orbit-second {
+      stroke: rgba(194, 127, 47, .85);
+      stroke-width: 3;
+      stroke-dasharray: 220 1300;
+      animation: orbitFlowReverse 14s linear infinite;
+      filter: drop-shadow(0 0 3px rgba(220, 157, 73, .8));
+    }
+
+    .orbit-highlight {
+      stroke: #fff0bd;
+      stroke-width: 1.5;
+      stroke-dasharray: 85 1450;
+      animation: orbitFlow 7s linear infinite;
+      filter: drop-shadow(0 0 5px rgba(255, 215, 133, .95));
+    }
+
+    /* FIOS QUE ENTRAM E SAEM DA FOTO */
+
+    .ribbon-cross {
+      stroke: rgba(235, 177, 85, .95);
+      stroke-width: 3;
+      stroke-dasharray: 190 950;
+      animation: ribbonTravel 8s ease-in-out infinite;
+      filter: drop-shadow(0 0 4px rgba(255, 190, 83, .85));
+    }
+
+    .ribbon-cross-light {
+      stroke: rgba(255, 239, 194, .95);
+      stroke-width: 1.8;
+      stroke-dasharray: 100 950;
+      animation: ribbonTravelReverse 10s ease-in-out infinite;
+      filter: drop-shadow(0 0 5px rgba(255, 220, 148, .95));
+    }
+
+    .ribbon-sweep {
+      stroke: rgba(206, 145, 63, .9);
+      stroke-width: 2.5;
+      stroke-dasharray: 145 900;
+      animation: ribbonSweep 11s ease-in-out infinite;
+      filter: drop-shadow(0 0 4px rgba(255, 190, 83, .8));
+    }
+
+    .energy-aura {
+      position: absolute;
+      width: 430px;
+      height: 280px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse,
+        rgba(244, 206, 145, .32) 0%,
+        rgba(229, 184, 116, .17) 38%,
+        rgba(211, 155, 83, .07) 58%,
+        transparent 75%
+      );
+      filter: blur(17px);
+      z-index: 0;
+      animation: auraBreath 7s ease-in-out infinite;
+    }
+
+    .photo-frame {
+      width: 285px;
+      height: 285px;
+      padding: 8px;
+      border-radius: 50%;
+      background: linear-gradient(
+        145deg,
+        #fffefa,
+        #d9c5ad,
+        #8a674e,
+        #fffefa
+      );
+      filter:
+        drop-shadow(0 12px 22px rgba(83, 57, 39, .2))
+        drop-shadow(0 0 15px rgba(166, 129, 96, .2));
+      position: relative;
+
+      /* Foto sempre na frente das correntes */
+      z-index: 4;
+
+      animation: photoFloat 5s ease-in-out infinite;
+    }
+
+    .photo-frame img {
+      display: block;
+      position: absolute;
+      inset: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      object-fit: cover;
+      border-radius: 50%;
+      border: none;
+    }
+
+    /* TEXTOS */
+
+    .eyebrow {
+      color: var(--brown-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      animation: textAppear .9s .2s both;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(30px, 8vw, 38px);
+      line-height: 1.15;
+      font-weight: 600;
+      color: var(--brown-dark);
+      letter-spacing: -.5px;
+      text-shadow: 0 4px 20px rgba(100, 70, 48, .1);
+      position: relative;
+      animation: textAppear .9s .35s both;
+    }
+
+    h1::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 1px;
+      margin: 7px auto 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(190, 148, 103, .8),
+        transparent
+      );
+      animation: titleLineAppear 1s 1s ease forwards;
+    }
+
+    .role {
+      margin-top: 6px;
+      color: var(--brown-light);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      animation: textAppear .9s .48s both;
+    }
+
+    .title-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      color: #b49a7e;
+      font-size: 12px;
+      animation: textAppear .9s .6s both;
+    }
+
+    .title-line i {
+      animation: spaGlow 4s ease-in-out infinite;
+    }
+
+    .title-line::before,
+    .title-line::after {
+      content: "";
+      width: 35px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b49a7e);
+      animation: lineGlow 4s ease-in-out infinite;
+    }
+
+    .title-line::after {
+      transform: rotate(180deg);
+    }
+
+    .quote {
+      max-width: 340px;
+      margin-top: 12px;
+      color: #806b58;
+      font-family: "Playfair Display", serif;
+      font-size: 17px;
+      font-style: italic;
+      line-height: 1.5;
+      animation: textAppear 1s .72s both;
+      text-shadow: 0 2px 15px rgba(255, 255, 255, .25);
+    }
+
+    /* BOTÕES PREMIUM */
+
+    .actions {
+      width: 100%;
+      display: grid;
+      gap: 13px;
+      margin-top: 23px;
+      animation: rise .9s .2s both;
+    }
+
+    .action {
+      min-height: 66px;
+      padding: 0 23px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      border-radius: 19px;
+      text-decoration: none;
+      color: var(--brown-dark);
+      background: linear-gradient(120deg, rgba(255,254,250,.98), rgba(247,237,225,.94));
+      border: 1px solid rgba(177, 138, 97, .38);
+      box-shadow:
+        0 8px 20px rgba(82, 57, 39, .075),
+        inset 0 1px 0 rgba(255,255,255,.95);
+      transition:
+        transform .32s ease,
+        box-shadow .32s ease,
+        background .32s ease,
+        border-color .32s ease;
+      position: relative;
+      overflow: hidden;
+      font-family: inherit;
+      cursor: pointer;
+      width: 100%;
+      isolation: isolate;
+    }
+
+    .action::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 15%,
+        rgba(255,255,255,.72) 48%,
+        transparent 80%
+      );
+      transform: translateX(-120%);
+      transition: transform .75s ease;
+      z-index: -1;
+    }
+
+    .action::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(181,139,91,.5), transparent);
+      opacity: .7;
+    }
+
+    .action:hover::before {
+      transform: translateX(120%);
+    }
+
+    .action:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 14px 28px rgba(82, 57, 39, .14),
+        inset 0 1px 0 rgba(255,255,255,.95);
+      border-color: rgba(163, 119, 72, .7);
+      background: linear-gradient(120deg, #fffefa, #f2e3d1);
+    }
+
+    .action:active {
+      transform: translateY(-1px) scale(.99);
+    }
+
+    .action-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .15px;
+    }
+
+    .action-label i {
+      color: #9a704d;
+      font-size: 17px;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .35s ease, color .35s ease;
+    }
+
+    .action:hover .action-label i {
+      transform: scale(1.15);
+      color: #bd8d52;
+    }
+
+    .action-arrow {
+      position: relative;
+      z-index: 1;
+      color: #a58a73;
+      font-size: 13px;
+      transition: transform .3s ease, color .3s ease;
+    }
+
+    .action:hover .action-arrow {
+      transform: translateX(5px);
+      color: #8c603b;
+    }
+
+    .action.primary {
+      color: #fffaf4;
+      background: linear-gradient(115deg, #876449 0%, #60432f 52%, #3f2a20 100%);
+      border: 1px solid rgba(255, 232, 199, .55);
+      box-shadow:
+        0 10px 25px rgba(65, 42, 29, .24),
+        inset 0 1px 0 rgba(255,255,255,.2);
+    }
+
+    .action.primary::after {
+      background: linear-gradient(90deg, transparent, rgba(255,230,190,.75), transparent);
+    }
+
+    .action.primary .action-label i,
+    .action.primary .action-arrow {
+      color: #f1d8b4;
+    }
+
+    .action.primary:hover {
+      background: linear-gradient(115deg, #997655 0%, #6e4c35 52%, #4b3022 100%);
+      box-shadow:
+        0 15px 30px rgba(65, 42, 29, .3),
+        inset 0 1px 0 rgba(255,255,255,.24);
+      border-color: rgba(255, 232, 199, .8);
+    }
+
+    .action.primary .action-label {
+      letter-spacing: .3px;
+    }
+
+    /* BOTÃO DE ATENDIMENTO MAIOR */
+
+    .home-button {
+      min-height: 76px;
+      border: 1px solid rgba(177, 138, 97, .62);
+      background: linear-gradient(115deg, #fffefa, #f1dfc9);
+      box-shadow:
+        0 9px 24px rgba(82, 57, 39, .12),
+        inset 0 1px 0 rgba(255,255,255,.95);
+    }
+
+    .home-button .action-label {
+      font-size: 15px;
+    }
+
+    .home-button .action-label i {
+      font-size: 19px;
+    }
+
+    .home-button .action-arrow {
+      font-size: 16px;
+    }
+
+    .home-button:hover {
+      background: linear-gradient(115deg, #fffefa, #ead3b8);
+    }
+
+    /* JANELA DE ATENDIMENTO */
+
+    .home-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(48, 31, 22, .48);
+      backdrop-filter: blur(7px);
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s ease;
+    }
+
+    .home-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .home-modal-content {
+      width: 100%;
+      max-width: 340px;
+      padding: 30px 25px;
+      border-radius: 24px;
+      text-align: center;
+      background: linear-gradient(145deg, #fffefa, #f5e9dc);
+      border: 1px solid rgba(217, 183, 124, .65);
+      box-shadow: 0 20px 60px rgba(35, 22, 15, .25);
+      transform: translateY(18px) scale(.96);
+      transition: .3s ease;
+      position: relative;
+    }
+
+    .home-modal.active .home-modal-content {
+      transform: translateY(0) scale(1);
+    }
+
+    .home-modal-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #fffaf4;
+      background: linear-gradient(145deg, #a78360, #65432f);
+      font-size: 22px;
+      box-shadow: 0 7px 18px rgba(101, 67, 47, .2);
+    }
+
+    .home-modal-content h2 {
+      font-family: "Playfair Display", serif;
+      color: var(--brown-dark);
+      font-size: 23px;
+      margin-bottom: 11px;
+    }
+
+    .home-modal-content p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .home-modal-close {
+      position: absolute;
+      top: 13px;
+      right: 16px;
+      border: 0;
+      background: transparent;
+      color: var(--brown-light);
+      font-size: 21px;
+      cursor: pointer;
+    }
+
+    /* ASSINATURA E RODAPÉ */
+
+    .signature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin: 27px 0 16px;
+      color: #fff5e9;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.6px;
+      white-space: nowrap;
+      text-shadow: 0 1px 8px rgba(45, 26, 16, .2);
+      animation: textAppear 1s .5s both;
+    }
+
+    .signature::before,
+    .signature::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 246, 234, .8),
+        rgba(255, 225, 183, .95),
+        rgba(255, 246, 234, .8)
+      );
+      background-size: 200% 100%;
+      animation: signatureShimmer 6s ease-in-out infinite;
+    }
+
+    .signature::after {
+      transform: rotate(180deg);
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 20px;
+      text-align: center;
+      color: rgba(255, 248, 239, .9);
+      font-size: 11px;
+      text-shadow: 0 1px 8px rgba(45, 26, 16, .22);
+      animation: textAppear 1s .7s both;
+    }
+
+    footer a {
+      color: #fffaf4;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 250, 244, .65);
+      padding-bottom: 2px;
+      transition: color .3s ease, border-color .3s ease;
+    }
+
+    footer a:hover {
+      color: #f4d6a8;
+      border-color: #f4d6a8;
+    }
+
+    /* ANIMAÇÕES */
+
+    @keyframes orbitFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -1750; }
+    }
+
+    @keyframes orbitFlowReverse {
+      from { stroke-dashoffset: -1750; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes ribbonTravel {
+      0%, 100% {
+        stroke-dashoffset: 0;
+        opacity: .35;
+      }
+      50% {
+        stroke-dashoffset: -850;
+        opacity: 1;
+      }
+    }
+
+    @keyframes ribbonTravelReverse {
+      0%, 100% {
+        stroke-dashoffset: -800;
+        opacity: .25;
+      }
+      50% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+
+    @keyframes ribbonSweep {
+      0%, 100% {
+        stroke-dashoffset: 0;
+        opacity: .25;
+      }
+      50% {
+        stroke-dashoffset: -700;
+        opacity: .95;
+      }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        transform: scale(.95);
+        opacity: .5;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: .75;
+      }
+    }
+
+    @keyframes photoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes auraBreath {
+      0%, 100% {
+        opacity: .45;
+        transform: translate(-50%, -50%) scale(.92);
+      }
+      50% {
+        opacity: .7;
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+    }
+
+    @keyframes profileEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(35px) scale(.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes textAppear {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+        filter: blur(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes titleLineAppear {
+      to { width: 65px; }
+    }
+
+    @keyframes spaGlow {
+      0%, 100% {
+        transform: scale(1);
+        opacity: .7;
+        filter: drop-shadow(0 0 0 transparent);
+      }
+      50% {
+        transform: scale(1.15);
+        opacity: 1;
+        filter: drop-shadow(0 0 5px rgba(219, 183, 124, .7));
+      }
+    }
+
+    @keyframes lineGlow {
+      0%, 100% { opacity: .55; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes signatureShimmer {
+      0%, 100% {
+        background-position: 100% 0;
+        opacity: .65;
+      }
+      50% {
+        background-position: 0 0;
+        opacity: 1;
+      }
+    }
+
+    @keyframes ambientLight {
+      from { transform: translate(0, 0) scale(.9); }
+      to { transform: translate(35px, -25px) scale(1.12); }
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 480px) {
+      .page {
+        padding-top: 14px;
+        padding-bottom: 20px;
+      }
+
+      .photo-area {
+        width: 340px;
+        height: 320px;
+      }
+
+      .photo-frame {
+        width: 275px;
+        height: 275px;
+      }
+
+      .photo-glow {
+        width: 320px;
+        height: 320px;
+      }
+
+      .energy-ribbons {
+        inset: -48px -75px;
+      }
+
+      .energy-aura {
+        width: 370px;
+        height: 245px;
+      }
+
+      .actions {
+        margin-top: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .firefly,
+      .photo-glow,
+      .photo-frame,
+      .profile,
+      .actions,
+      .energy-ribbons path,
+      .energy-aura,
+      body::before,
+      body::after,
+      .eyebrow,
+      h1,
+      h1::after,
+      .role,
+      .title-line,
+      .title-line i,
+      .title-line::before,
+      .title-line::after,
+      .quote,
+      .signature,
+      .signature::before,
+      .signature::after,
+      footer,
+      .luxury-glint {
+        animation: none !important;
+      }
+
+      .luxury-glint {
+        display: none;
+      }
+
+      .action,
+      .action-label i,
+      .action-arrow,
+      footer a,
+      .home-modal,
+      .home-modal-content {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <span class="luxury-glint glint-one" aria-hidden="true"></span>
+  <span class="luxury-glint glint-two" aria-hidden="true"></span>
+  <span class="luxury-glint glint-three" aria-hidden="true"></span>
+  <span class="luxury-glint glint-four" aria-hidden="true"></span>
+
+  <div class="firefly-layer" aria-hidden="true">
+    <span class="firefly" style="--left:5%;--size:4px;--duration:17s;--delay:-8s;--drift1:18px;--drift2:-12px;--drift3:24px;--drift4:5px"></span>
+    <span class="firefly" style="--left:13%;--size:3px;--duration:21s;--delay:-14s;--drift1:-16px;--drift2:22px;--drift3:-8px;--drift4:18px"></span>
+    <span class="firefly" style="--left:22%;--size:5px;--duration:19s;--delay:-5s;--drift1:20px;--drift2:-18px;--drift3:12px;--drift4:-10px"></span>
+    <span class="firefly" style="--left:31%;--size:3px;--duration:23s;--delay:-18s;--drift1:-12px;--drift2:17px;--drift3:-20px;--drift4:8px"></span>
+    <span class="firefly" style="--left:40%;--size:4px;--duration:18s;--delay:-10s;--drift1:15px;--drift2:-22px;--drift3:18px;--drift4:-5px"></span>
+    <span class="firefly" style="--left:49%;--size:3px;--duration:22s;--delay:-3s;--drift1:-18px;--drift2:12px;--drift3:-14px;--drift4:20px"></span>
+    <span class="firefly" style="--left:58%;--size:5px;--duration:20s;--delay:-16s;--drift1:12px;--drift2:-15px;--drift3:22px;--drift4:-12px"></span>
+    <span class="firefly" style="--left:67%;--size:3px;--duration:18s;--delay:-7s;--drift1:-20px;--drift2:16px;--drift3:-10px;--drift4:14px"></span>
+    <span class="firefly" style="--left:76%;--size:4px;--duration:24s;--delay:-20s;--drift1:14px;--drift2:-18px;--drift3:12px;--drift4:-16px"></span>
+    <span class="firefly" style="--left:85%;--size:3px;--duration:19s;--delay:-11s;--drift1:-15px;--drift2:20px;--drift3:-12px;--drift4:10px"></span>
+    <span class="firefly" style="--left:94%;--size:5px;--duration:22s;--delay:-4s;--drift1:18px;--drift2:-14px;--drift3:16px;--drift4:-8px"></span>
+    <span class="firefly" style="--left:17%;--size:2px;--duration:25s;--delay:-22s;--drift1:10px;--drift2:-12px;--drift3:15px;--drift4:-10px"></span>
+    <span class="firefly" style="--left:73%;--size:2px;--duration:26s;--delay:-13s;--drift1:-12px;--drift2:14px;--drift3:-16px;--drift4:12px"></span>
+  </div>
+
+  <main class="page">
+
+    <header class="profile">
+
+      <div class="photo-area">
+        <div class="photo-glow"></div>
+        <div class="energy-aura"></div>
+
+        <div class="energy-ribbons" aria-hidden="true">
+          <svg viewBox="0 0 600 400" preserveAspectRatio="none">
+
+            <!-- Órbita externa -->
+            <path class="orbit-gold"
+              d="M 35 200 C 35 90 150 28 300 30 C 450 28 565 90 565 200 C 565 310 450 372 300 370 C 150 372 35 310 35 200 Z"/>
+
+            <path class="orbit-white"
+              d="M 35 200 C 35 90 150 28 300 30 C 450 28 565 90 565 200 C 565 310 450 372 300 370 C 150 372 35 310 35 200 Z"/>
+
+            <!-- Órbita interna -->
+            <path class="orbit-second"
+              d="M 70 200 C 70 110 165 58 300 58 C 435 58 530 110 530 200 C 530 290 435 342 300 342 C 165 342 70 290 70 200 Z"/>
+
+            <path class="orbit-highlight"
+              d="M 70 200 C 70 110 165 58 300 58 C 435 58 530 110 530 200 C 530 290 435 342 300 342 C 165 342 70 290 70 200 Z"/>
+
+            <!-- Fita dourada que mergulha na borda superior da foto -->
+            <path class="ribbon-cross"
+              d="M 65 160 C 135 105 190 90 225 125 C 260 160 235 205 280 218 C 325 230 340 165 380 150 C 430 132 465 165 535 115"/>
+
+            <!-- Reflexo claro acompanhando o movimento -->
+            <path class="ribbon-cross-light"
+              d="M 65 160 C 135 105 190 90 225 125 C 260 160 235 205 280 218 C 325 230 340 165 380 150 C 430 132 465 165 535 115"/>
+
+            <!-- Segunda corrente entrando pela lateral e saindo por baixo -->
+            <path class="ribbon-sweep"
+              d="M 40 255 C 115 220 150 250 190 285 C 230 320 265 310 290 275 C 325 230 355 220 390 250 C 430 285 470 285 560 235"/>
+
+          </svg>
+        </div>
+
+        <div class="photo-frame">
+          <img
+            src="./assents/perfil tai.jpeg"
+            alt="Foto de perfil de Taissa Sousa"
+          >
+        </div>
+      </div>
+
+      <p class="eyebrow">Seu momento de cuidado</p>
+      <h1>Taissa Sousa</h1>
+      <p class="role">Massoterapeuta</p>
+
+      <div class="title-line">
+        <i class="fa-solid fa-spa"></i>
+      </div>
+
+      <p class="quote">
+        Cuidar de si mesma nunca é gasto, é o seu melhor investimento.
+      </p>
+
+    </header>
+
+    <section class="actions">
+
+      <a
+        class="action primary"
+        href="https://canva.link/3nxyzddz80fybem"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="action-label">
+          <i class="fa-regular fa-bookmark"></i>
+          Meu catálogo
+        </span>
+        <i class="fa-solid fa-arrow-right action-arrow"></i>
+      </a>
+
+      <a
+        class="action"
+        href="https://wa.me/5588988358010?s=p"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="action-label">
+          <i class="fa-brands fa-whatsapp"></i>
+          Agendar pelo WhatsApp
+        </span>
+        <i class="fa-solid fa-arrow-right action-arrow"></i>
+      </a>
+
+      <a
+        class="action"
+        href="https://www.instagram.com/taissasousa.massoterapeuta?fqnt=ZWR3eHJ1MGowNmho&utm_source=qr"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="action-label">
+          <i class="fa-brands fa-instagram"></i>
+          Novidades no Instagram
+        </span>
+        <i class="fa-solid fa-arrow-right action-arrow"></i>
+      </a>
+
+      <button
+        class="action home-button"
+        type="button"
+        onclick="openHomeModal()"
+      >
+        <span class="action-label">
+          <i class="fa-solid fa-house"></i>
+          Atendimento a domicílio
+        </span>
+        <i class="fa-solid fa-plus action-arrow"></i>
+      </button>
+
+    </section>
+
+    <div class="signature">CUIDE-SE COM CARINHO</div>
+
+    <footer>
+      Cartão digital desenvolvido por
+      <a href="https://www.instagram.com/gustavot_orres/" target="_blank" rel="noopener noreferrer">Gustavo</a>
+    </footer>
+
+  </main>
+
+  <!-- JANELA DE ATENDIMENTO A DOMICÍLIO -->
+  <div class="home-modal" id="homeModal" onclick="closeHomeModal(event)">
+    <div class="home-modal-content" role="dialog" aria-modal="true" aria-labelledby="homeTitle">
+
+      <button
+        class="home-modal-close"
+        type="button"
+        onclick="closeHomeModal(event, true)"
+        aria-label="Fechar"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="home-modal-icon">
+        <i class="fa-solid fa-house"></i>
+      </div>
+
+      <h2 id="homeTitle">Atendimento a domicílio</h2>
+
+      <p>
+        Seu momento de cuidado pode acontecer onde você estiver!
+        Taissa também realiza atendimentos a domicílio, levando conforto,
+        tranquilidade e bem-estar até você.
+      </p>
+
+    </div>
+  </div>
+
+  <script>
+    function openHomeModal() {
+      document.getElementById("homeModal").classList.add("active");
+    }
+
+    function closeHomeModal(event, force = false) {
+      if (force || event.target.id === "homeModal") {
+        document.getElementById("homeModal").classList.remove("active");
+      }
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        document.getElementById("homeModal").classList.remove("active");
+      }
+    });
+  </script>
+
+</body>
+</html>
